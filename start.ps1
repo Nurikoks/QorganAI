@@ -74,9 +74,12 @@ try {
 
     # 5. Запуск
     $port = if ($cfg["PORT"]) { $cfg["PORT"] } else { "8000" }
-    $ip = (Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
-        Where-Object { $_.IPAddress -notmatch '^(127\.|169\.254\.)' -and $_.PrefixOrigin -ne 'WellKnown' } |
-        Select-Object -First 1).IPAddress
+    # адрес именно Wi-Fi/кабельного адаптера с выходом в интернет (а не виртуальных WSL/Hyper-V)
+    $ip = (Get-NetIPConfiguration -ErrorAction SilentlyContinue |
+        Where-Object { $_.NetAdapter.Status -eq "Up" -and $_.NetAdapter.HardwareInterface -and
+            $_.IPv4Address.IPAddress -match '^(192\.168\.|10\.|172\.(1[6-9]|2\d|3[01])\.)' } |
+        Sort-Object { -not $_.IPv4DefaultGateway } |
+        Select-Object -First 1).IPv4Address.IPAddress
     Write-Host ""
     Write-Host "Откройте на этом компьютере:  http://localhost:$port" -ForegroundColor Cyan
     if ($ip) { Write-Host "С телефона в той же Wi-Fi сети:  http://${ip}:$port" -ForegroundColor Cyan }
