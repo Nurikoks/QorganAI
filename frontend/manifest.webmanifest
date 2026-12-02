@@ -1,0 +1,16 @@
+{
+  "name": "QorganAI — құқықтық көмекші",
+  "short_name": "QorganAI",
+  "description": "Қазақстан азаматтарына арналған тегін құқықтық көмекші / Бесплатный правовой помощник для граждан Казахстана",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1f33",
+  "theme_color": "#0b1f33",
+  "lang": "kk",
+  "icons": [
+    { "src": "/static/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>QorganAI</title>
+  <meta name="description" content="QorganAI — Қазақстан азаматтарына арналған тегін құқықтық көмекші / бесплатный правовой помощник для граждан Казахстана">
+  <meta name="theme-color" content="#0b1f33">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/styles.css?v=5">
+  <link rel="stylesheet" href="/static/features.css?v=5">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="brand" data-go="chat" aria-label="QorganAI">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 2.5 4.5 7v8.2c0 7.2 4.9 12.6 11.5 14.3 6.6-1.7 11.5-7.1 11.5-14.3V7L16 2.5Z" fill="currentColor" opacity=".18"/><path d="M16 2.5 4.5 7v8.2c0 7.2 4.9 12.6 11.5 14.3 6.6-1.7 11.5-7.1 11.5-14.3V7L16 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="15.2" cy="15" r="4.6" fill="none" stroke="#fff" stroke-width="2.2"/><path d="m18.6 18.4 4 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <b>Qorgan<span class="accent">AI</span></b>
+          <small data-i18n="tagline"></small>
+        </span>
+      </button>
+      <nav class="tabs" aria-label="Navigation">
+        <button class="tab" data-go="chat"><span class="ic">💬</span><span data-i18n="nav_chat"></span></button>
+        <button class="tab" data-go="docs"><span class="ic">📄</span><span data-i18n="nav_docs"></span></button>
+        <button class="tab" data-go="trainer"><span class="ic">🎯</span><span data-i18n="nav_trainer"></span></button>
+        <button class="tab" data-go="tools"><span class="ic">🧮</span><span data-i18n="nav_tools"></span></button>
+        <button class="tab" data-go="laws"><span class="ic">📚</span><span data-i18n="nav_laws"></span></button>
+      </nav>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button data-lang="kk">ҚАЗ</button>
+          <button data-lang="ru">РУС</button>
+        </div>
+        <button class="sos" id="sosBtn" aria-haspopup="dialog"><span>SOS</span></button>
+      </div>
+    </header>
+
+    <main class="views">
+      <!-- ========== ЧАТ ========== -->
+      <section class="view" id="view-chat">
+        <div class="chat-scroll" id="chatScroll">
+          <div class="welcome" id="welcome">
+            <div class="hero">
+              <span class="pill" data-i18n="hero_pill"></span>
+              <h1 data-i18n="hero_title"></h1>
+              <p data-i18n="hero_sub"></p>
+            </div>
+            <h2 class="section-label" data-i18n="areas_label"></h2>
+            <div class="area-grid" id="areaGrid"></div>
+            <h2 class="section-label" data-i18n="examples_label"></h2>
+            <div class="examples" id="examples"></div>
+            <section class="support-banner" data-support></section>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <div class="filter-row" id="filterRow" hidden></div>
+          <div class="composer-box">
+            <textarea id="input" rows="1" maxlength="4000" data-i18n-ph="input_ph"></textarea>
+            <button type="button" class="icon-btn" id="micBtn" title="🎤" aria-label="Voice">🎤</button>
+            <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+              <svg viewBox="0 0 24 24"><path d="M4 12 20 4l-6.5 16-2.2-6.3L4 12Z" fill="currentColor"/></svg>
+            </button>
+          </div>
+          <div class="composer-foot">
+            <span data-i18n="disclaimer"></span>
+            <button type="button" class="link-btn" id="clearBtn" data-i18n="clear_chat"></button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ========== ИНСТРУМЕНТЫ ========== -->
+      <section class="view" id="view-tools" hidden>
+        <div class="page">
+          <h1 class="page-title" data-i18n="tools_title"></h1>
+          <p class="page-sub" data-i18n="tools_sub"></p>
+
+          <div class="card tool">
+            <div class="tool-head"><span class="badge fam" data-i18n="area_family"></span><h2 data-i18n="alim_title"></h2></div>
+            <div class="form-grid">
+              <label><span data-i18n="alim_income"></span><input type="number" id="alIncome" min="0" step="1000" inputmode="numeric" placeholder="350000"></label>
+              <label><span data-i18n="alim_kids"></span>
+                <select id="alKids"><option value="1">1</option><option value="2">2</option><option value="3">3+</option></select>
+              </label>
+            </div>
+            <div class="result" id="alResult"></div>
+            <p class="law-ref" data-i18n="alim_ref"></p>
+          </div>
+
+          <div class="card tool">
+            <div class="tool-head"><span class="badge adm" data-i18n="area_administrative"></span><h2 data-i18n="fine_title"></h2></div>
+            <div class="form-grid">
+              <label><span data-i18n="fine_mrp"></span><input type="number" id="fnMrp" min="0" step="1" inputmode="numeric" placeholder="10"></label>
+              <label><span data-i18n="fine_mrp_value"></span><input type="number" id="fnMrpVal" min="1" step="1" value="4325"></label>
+              <label><span data-i18n="fine_date"></span><input type="date" id="fnDate"></label>
+            </div>
+            <div class="result" id="fnResult"></div>
+            <p class="law-ref" data-i18n="fine_ref"></p>
+          </div>
+
+          <div class="card tool">
+            <div class="tool-head"><span class="badge lab" data-i18n="area_labor"></span><h2 data-i18n="labor_title"></h2></div>
+            <div class="form-grid">
+              <label><span data-i18n="labor_date"></span><input type="date" id="lbDate"></label>
+            </div>
+            <div class="result" id="lbResult"></div>
+            <p class="law-ref" data-i18n="labor_ref"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== ДОКУМЕНТЫ ========== -->
+      <section class="view" id="view-docs" hidden>
+        <div class="page">
+          <h1 class="page-title" data-i18n="docs_title"></h1>
+          <p class="page-sub" data-i18n="docs_sub"></p>
+          <div id="docRoot"></div>
+          <section class="support-banner" data-support></section>
+        </div>
+      </section>
+
+      <!-- ========== ТРЕНАЖЁР ========== -->
+      <section class="view" id="view-trainer" hidden>
+        <div class="page">
+          <div id="trainerRoot"></div>
+        </div>
+      </section>
+
+      <!-- ========== КОДЕКСЫ ========== -->
+      <section class="view" id="view-laws" hidden>
+        <div class="page">
+          <h1 class="page-title" data-i18n="laws_title"></h1>
+          <p class="page-sub" data-i18n="laws_sub"></p>
+          <form class="search-box" id="lawSearch">
+            <input type="search" id="lawQuery" data-i18n-ph="laws_ph" required minlength="2">
+            <button class="btn primary" type="submit" data-i18n="search"></button>
+          </form>
+          <div id="lawResults" class="law-results"></div>
+          <h2 class="section-label" data-i18n="laws_base"></h2>
+          <div class="code-list" id="codeList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SOS -->
+  <dialog id="sosDialog" class="sheet">
+    <div class="sheet-head">
+      <h2 data-i18n="sos_title"></h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div class="sos-list" id="sosList"></div>
+    <p class="muted small" data-i18n="sos_note"></p>
+  </dialog>
+
+  <!-- Статья -->
+  <dialog id="articleDialog" class="sheet wide">
+    <div class="sheet-head">
+      <h2 id="articleTitle"></h2>
+      <button class="icon-btn" data-close aria-label="Close">✕</button>
+    </div>
+    <div id="articleBody" class="article-body"></div>
+    <a id="articleLink" class="btn ghost" target="_blank" rel="noopener noreferrer">adilet.zan.kz ↗</a>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/static/i18n.js?v=5"></script>
+  <script src="/static/docs.js?v=5"></script>
+  <script src="/static/trainer.js?v=5"></script>
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>
